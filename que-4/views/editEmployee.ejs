@@ -1,0 +1,8 @@
+<h2>Edit Employee</h2>
+<form method="POST" action="/employees/edit/<%= employee._id %>">
+    <input type="text" name="name" value="<%= employee.name %>" required />
+    <input type="email" name="email" value="<%= employee.email %>" required />
+    <input type="number" name="salary" value="<%= employee.salary %>" required />
+    <button type="submit">Update</button>
+</form>
+<a href="/employees">Back</a>

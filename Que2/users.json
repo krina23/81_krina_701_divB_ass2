@@ -1,0 +1,12 @@
+[
+  {
+    "username": "admin",
+    "email": "admin@example.com",
+    "passwordHash": "$2b$10$y/BZK92XC7Dv2cflxRApqupWZ8czLRjIyq6RAVadm2FmxJpoAEUtq"
+  },
+  {
+    "username": "admin12",
+    "email": "a1@gmail.com",
+    "passwordHash": "$2b$10$jm0hl9Xe9g2dNJ8fBruN7OvSh3dQ01PBeUurJt3Y85.aYXG4Cp306"
+  }
+]

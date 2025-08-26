@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <style>
+    table { border-collapse: collapse; width: 70%; margin-bottom: 20px; }
+    th, td { border: 1px solid #aaa; padding: 8px; text-align: center; }
+    th { background-color: #f2f2f2; }
+    form { margin-bottom: 20px; }
+    input, select, button { margin: 5px; padding: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Admin Panel</h1>
+
+  <!-- ===== Category Form ===== -->
+  <h2>Add Category</h2>
+  <form onsubmit="addCategory(); return false;">
+    <input id="catName" placeholder="Category Name" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Category Name</th>
+      </tr>
+    </thead>
+    <tbody id="catTable"></tbody>
+  </table>
+
+  <!-- ===== Product Form ===== -->
+  <h2>Add Product</h2>
+  <form onsubmit="addProduct(); return false;">
+    <input id="prodName" placeholder="Product Name" required>
+    <input id="prodPrice" placeholder="Price" type="number" required>
+    <select id="prodCat" required></select>
+    <button type="submit">Add</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Product Name</th>
+        <th>Price (₹)</th>
+        <th>Category</th>
+      </tr>
+    </thead>
+    <tbody id="prodTable"></tbody>
+  </table>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+POST http://localhost:3000/login
+Body (JSON):
+{
+  "email": "emp@test.com",
+  "password": "1234"
+}
+
+
+
+GET http://localhost:3000/profile
+Headers: { Authorization: <paste token here> }
+
+
+POST http://localhost:3000/leave
+Headers: { Authorization: <token> }
+Body (JSON):
+{
+  "date": "2025-08-21",
+  "reason": "Medical leave"
+}
+
+
+GET http://localhost:3000/leave
+Headers: { Authorization: <token> }
+
+
+ "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YWIxZjFmNGMxNDQ2ZmNhMDNiYjAzNiIsImlhdCI6MTc1NjE4ODU5M30.VN47tq2Anys1wbFNjCnTQ8xxVhfsejySr59CT2aX5i8"

@@ -1,0 +1,10 @@
+
+User Registration Data
+-----------------------
+Username: patel
+Email: kp12@gmail.com
+Gender: Female
+Hobbies: Reading, Music
+Profile Pic: 1755584966501-1575.jpg
+Other Pics: 1755584966502-1570.jpg
+    

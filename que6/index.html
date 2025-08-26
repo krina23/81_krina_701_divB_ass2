@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>😂 Joke Generator</title>
+</head>
+<body>
+  <h1>😂 Random Joke Generator</h1>
+  <button onclick="getJoke()">Get Joke</button>
+  <p id="joke"></p>
+
+  <script>
+    async function getJoke() {
+      try {
+        const res = await fetch("/api/joke");
+        const data = await res.json();
+        document.getElementById("joke").innerText = `${data.setup} - ${data.punchline}`;
+      } catch (err) {
+        document.getElementById("joke").innerText = "⚠️ Failed to fetch joke.";
+      }
+    }
+  </script>
+</body>
+</html>

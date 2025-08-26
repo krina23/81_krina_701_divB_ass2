@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Login</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; }
+    .error { color: #b00020; margin: 6px 0; }
+    .msg { color: #0a7c2f; margin: 6px 0; }
+    form { display: grid; gap: 10px; }
+    input, button { padding: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Login</h2>
+
+  <% if (msg) { %><div class="msg"><%= msg %></div><% } %>
+  <% if (errors.length) { %>
+    <div>
+      <% errors.forEach(e => { %>
+        <div class="error">• <%= e.msg %></div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <form method="POST" action="/login">
+    <label>
+      Username
+      <input type="text" name="username" value="<%= old.username || '' %>" autofocus />
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" />
+    </label>
+    <button type="submit">Login</button>
+  </form>
+
+  <p>Don’t have an account? <a href="/register">Register</a></p>
+</body>
+</html>

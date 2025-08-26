@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Employee Site</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        input,
+        button {
+            margin: 5px;
+            padding: 5px;
+        }
+
+        #profile,
+        #leave {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Employee Login</h2>
+    <div id="login">
+        <input id="email" placeholder="Email"><br>
+        <input id="password" type="password" placeholder="Password"><br>
+        <button onclick="login()">Login</button>
+    </div>
+
+    <div id="main" class="hidden">
+        <button onclick="logout()">Logout</button>
+
+        <div id="profile">
+            <h3>Profile</h3>
+            <p id="profileData"></p>
+        </div>
+
+        <div id="leave">
+            <h3>Apply Leave</h3>
+            <input id="date" type="date">
+            <input id="reason" placeholder="Reason">
+            <button onclick="applyLeave()">Apply</button>
+            <h4>My Leaves</h4>
+            <ul id="leaveList"></ul>
+        </div>
+    </div>
+
+    <script>
+        let token = "";
+
+        function login() {
+            fetch("http://localhost:3000/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: email.value, password: password.value })
+            }).then(r => r.json()).then(d => {
+                if (d.token) {
+                    token = d.token;
+                    loginDiv(false);
+                    loadProfile();
+                    loadLeaves();
+                } else {
+                    alert(d.msg);
+                }
+            });
+        }
+
+        function loadProfile() {
+            fetch("http://localhost:3000/profile", { headers: { "Authorization": token } })
+                .then(r => r.json()).then(emp => {
+                    profileData.innerText = emp.name + " (" + emp.email + ")";
+                });
+        }
+
+        function applyLeave() {
+            fetch("http://localhost:3000/leave", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Authorization": token },
+                body: JSON.stringify({ date: date.value, reason: reason.value })
+            }).then(r => r.json()).then(() => loadLeaves());
+        }
+
+        function loadLeaves() {
+            fetch("http://localhost:3000/leave", { headers: { "Authorization": token } })
+                .then(r => r.json()).then(list => {
+                    leaveList.innerHTML = "";
+                    list.forEach(l => {
+                        let li = document.createElement("li");
+                        li.innerText = l.date + " - " + l.reason + " | Granted: " + (l.granted ? "Yes" : "No");
+                        leaveList.appendChild(li);
+                    });
+                });
+        }
+
+        function logout() {
+            token = "";
+            loginDiv(true);
+        }
+
+        function loginDiv(show) {
+            document.getElementById("login").className = show ? "" : "hidden";
+            document.getElementById("main").className = show ? "hidden" : "";
+        }
+    </script>
+</body>
+
+</html>
